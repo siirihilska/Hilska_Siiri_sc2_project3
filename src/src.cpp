@@ -2,7 +2,7 @@
 #include <fstream>
 
 int main() {
-	std::cout << std::setprecision(20);
+	std::cout << std::setprecision(10);
 
 	// First, we use the function read_input() from the file motion.cpp to store the values we need for the simulation
 	auto[output_indices, simulation_values, planetary_values] = read_input();
@@ -28,7 +28,7 @@ int main() {
 
 	// Creating a fstream and opening it for storing the simulation values
 	std::ofstream my_fstream;
-	my_fstream.open("./../run/output.dat");
+	my_fstream.open("./output.dat");
 
 	// We loop through the amount of timesteps, starting from 0 which corresponds to initial values
 	for (int i=0; i < simulation_values[2]+1; i++){
@@ -42,7 +42,7 @@ int main() {
 	  if (i % output_indices[1] == 0){
 	    for (int j=0; j < N; j++){
               for (int k=0; k < 7; k++){
-                my_fstream << std::fixed << std::setprecision(20) << view[j, k] << "\t";
+                my_fstream << std::fixed << std::setprecision(20) << view[j, k]/149597870700 << "\t";
               }
               my_fstream << "\n";
             }
@@ -52,7 +52,7 @@ int main() {
 	  // In each timestep we loop through the planets
 	  for (int j=0; j < N; j++){
 
-	    // First, calculate the total force affecting the object at that time	    
+	    // First, calculate the total force affecting the object at that time
 		auto[fx, fy, fz] = force(j, view);
 
 	    // From which, we get the acceleration at that time
